@@ -1,3 +1,12 @@
+# OpenNext on Cloudflare requires a flat (npm-style) node_modules layout.
+# With pnpm's default symlinked .pnpm layout, OpenNext's static analysis
+# cannot resolve Next.js's runtime manifest requires, and every route 500s
+# with "Dynamic require of /.next/server/middleware-manifest.json is not
+# supported" (cloudflare/workers-sdk#10236, opennextjs-cloudflare#1232).
+# The hoisted linker keeps the lockfile identical; only the on-disk layout
+# changes. (pnpm >=10 reads these settings from this file, not .npmrc.)
+nodeLinker: hoisted
+shamefullyHoist: true
 allowBuilds:
   esbuild: false
   workerd: false
