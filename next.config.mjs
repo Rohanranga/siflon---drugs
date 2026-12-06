@@ -20,8 +20,18 @@ const nextConfig = {
 
   // Image configuration
   images: {
-    // RemotePatterns for external image sources (if needed)
+    // All images are local (public/images); no remote sources.
     remotePatterns: [],
+    // Serve images as static files with no edge optimization.
+    // On Cloudflare Workers via OpenNext the Cloudflare Images service
+    // (the "IMAGES" binding) is plan-gated; when it is not actually serving,
+    // the next/image optimization route (/_next/image) returns broken images
+    // at the edge even though the originals are present in the asset bundle.
+    // unoptimized makes next/image render plain static <img> tags served
+    // directly from the assets, guaranteeing images are visible. This is the
+    // recommended OpenNext/Cloudflare approach when the Images service is
+    // unavailable. (We also removed the IMAGES binding from wrangler.jsonc.)
+    unoptimized: true,
   },
 
   // Redirects - will be populated from T8 approval
