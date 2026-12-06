@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* Design System Tokens from DESIGN-SYSTEM.md */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Colour Palette — DESIGN-SYSTEM.md § Colour Palette */
+  --color-primary-dark: #0B1D2A;
+  --color-primary-mid: #143044;
+  --color-primary-light: #1E4A5E;
+  --color-accent-teal: #00B4A6;
+  --color-accent-teal-dark: #008F85;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #4A4A4A;
+  --color-text-muted: #64748B;
+  --color-border: #cbd5e1;
+  --color-background: #F8FAFC;
+
+  /* Category Colours — pending P7 approval */
+  --color-category-anthelmintic: #24b86a;
+  --color-category-antiprotozoal: #f59e0b;
+  --color-category-ectoparasiticide: #ef4444;
+  --color-category-antibiotic: #3b82f6;
+  --color-category-other: #8b5cf6;
+
+  /* Glass Layers — DESIGN-SYSTEM.md § GlassLayer System */
+  --glass-1: rgba(20, 48, 68, 0.6);
+  --glass-2: rgba(20, 48, 68, 0.8);
+  --glass-3: rgba(11, 29, 42, 0.7);
+
+  /* Typography — DESIGN-SYSTEM.md § Font Stack */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-mono, monospace;
+}
+
+/* ── Accessibility ────────────────────────────────────────── */
+
+/* Focus visible for keyboard navigation — required by DESIGN-SYSTEM § Accessibility */
+:focus-visible {
+  outline: 2px solid theme('colors.accent.teal');
+  outline-offset: 2px;
+  border-radius: theme('borderRadius.sm');
+}
+
+/* Skip-to-content link — hidden until focused */
+.skip-link {
+  @apply sr-only absolute top-0 left-0 z-[60] bg-accent-teal text-white px-4 py-2 font-semibold;
+}
+.skip-link:focus {
+  @apply not-sr-only;
+}
+
+/* ── Glass Layer Utilities ─────────────────────────────────── */
+
+.glass-1 {
+  background: var(--glass-1);
+  backdrop-filter: blur(theme('backdropBlur.md'));
+  -webkit-backdrop-filter: blur(theme('backdropBlur.md'));
+}
+.glass-2 {
+  background: var(--glass-2);
+  backdrop-filter: blur(theme('backdropBlur.lg'));
+  -webkit-backdrop-filter: blur(theme('backdropBlur.lg'));
+}
+.glass-3 {
+  background: var(--glass-3);
+  backdrop-filter: blur(theme('backdropBlur.xl'));
+  -webkit-backdrop-filter: blur(theme('backdropBlur.xl'));
+}
+
+/* ── Scrollbar Styling ────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: theme('colors.background');
+}
+::-webkit-scrollbar-thumb {
+  background: theme('colors.text.muted');
+  border-radius: theme('borderRadius.sm');
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.text.secondary');
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme('colors.border') theme('colors.background');
+}
+
+/* ── Category Tag Styles ──────────────────────────────────── */
+
+.category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: theme('borderRadius.full');
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+.category-tag--anthelmintic   { background: color-mix(in srgb, theme('colors.category.anthelmintic') 15%, transparent); color: theme('colors.category.anthelmintic'); }
+.category-tag--antiprotozoal { background: color-mix(in srgb, theme('colors.category.antiprotozoal') 15%, transparent); color: theme('colors.category.antiprotozoal'); }
+.category-tag--ectoparasiticide { background: color-mix(in srgb, theme('colors.category.ectoparasiticide') 15%, transparent); color: theme('colors.category.ectoparasiticide'); }
+.category-tag--antibiotic    { background: color-mix(in srgb, theme('colors.category.antibiotic') 15%, transparent); color: theme('colors.category.antibiotic'); }
+.category-tag--other         { background: color-mix(in srgb, theme('colors.category.other') 15%, transparent); color: theme('colors.category.other'); }
+
+/* ── Certificate Placeholder Styles ───────────────────────── */
+
+.certificate-placeholder {
+  @apply flex items-center justify-center w-full aspect-video rounded-lg bg-primary-mid/5 border border-border;
+}
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

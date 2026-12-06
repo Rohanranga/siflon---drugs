@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+# bare name: matches the local .opennext build-artifact FILE (and a dir, if one ever appears)
+.opennext
+next-env.d.ts
+
+# TypeScript build cache
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Crawl evidence of the EXISTING / legacy SiflonPharma site.
+# EXCLUDED FROM THE REPO ON PURPOSE: it contains a leaked Google Maps API key
+# (in both a filename and the served JS/HTML). Never committed, never pushed.
+exisiting website/
+
+# Stray / duplicate artifacts that are not part of the clean project.
+# - nested duplicate of this project (empty src mirror)
+# - leftover "main logo" working copy (2.7 MB)
+# - shell-heredoc garbage file
+siflon-drugs-website-new/
+main logo .png
+1*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
