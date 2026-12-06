@@ -28,3 +28,11 @@ main logo .png
 .DS_Store
 Thumbs.db
 *.log
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
