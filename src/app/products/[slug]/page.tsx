@@ -195,7 +195,7 @@ export default async function ProductDetailPage({
                   <h2 className="text-sm font-mono uppercase tracking-wider text-text-muted mb-2">
                     Chemical Name
                   </h2>
-                  <p className="text-text-primary leading-relaxed">
+                  <p className="text-text-primary leading-relaxed break-words">
                     {product.chemicalName}
                   </p>
                 </div>
@@ -206,7 +206,7 @@ export default async function ProductDetailPage({
                 <h2 className="text-sm font-mono uppercase tracking-wider text-text-muted mb-2">
                   Molecular Formula
                 </h2>
-                <p className="font-mono text-lg text-text-primary">
+                <p className="font-mono text-lg text-text-primary break-words">
                   {product.molecularFormula}
                 </p>
               </div>
@@ -294,16 +294,16 @@ export default async function ProductDetailPage({
           {/* Prev / Next nav */}
           {(prevProduct || nextProduct) && (
             <nav
-              className="mt-12 flex items-center justify-between border-t border-border pt-8"
+              className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-border pt-8"
               aria-label="Product navigation"
             >
               {prevProduct ? (
                 <Link
                   href={`/products/${prevProduct.slug}`}
-                  className="flex items-center gap-2 text-sm text-text-muted hover:text-accent-teal transition-colors group"
+                  className="flex min-w-0 items-center gap-2 text-sm text-text-muted hover:text-accent-teal transition-colors group"
                 >
                   <svg
-                    className="w-4 h-4 rotate-180 group-hover:-translate-x-0.5 transition-transform"
+                    className="w-4 h-4 shrink-0 rotate-180 group-hover:-translate-x-0.5 transition-transform"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -316,8 +316,8 @@ export default async function ProductDetailPage({
                       d="M9 5l7 7-7 7"
                     />
                   </svg>
-                  <span className="text-xs text-text-muted">Previous</span>
-                  <span className="font-medium">{prevProduct.name}</span>
+                  <span className="shrink-0 text-xs text-text-muted">Previous</span>
+                  <span className="min-w-0 break-words font-medium">{prevProduct.name}</span>
                 </Link>
               ) : (
                 <span /> /* spacer */
@@ -325,12 +325,12 @@ export default async function ProductDetailPage({
               {nextProduct ? (
                 <Link
                   href={`/products/${nextProduct.slug}`}
-                  className="flex items-center gap-2 text-sm text-text-muted hover:text-accent-teal transition-colors group"
+                  className="flex min-w-0 items-center gap-2 text-sm text-text-muted hover:text-accent-teal transition-colors group sm:ml-auto"
                 >
-                  <span className="text-xs text-text-muted">Next</span>
-                  <span className="font-medium">{nextProduct.name}</span>
+                  <span className="shrink-0 text-xs text-text-muted">Next</span>
+                  <span className="min-w-0 break-words font-medium">{nextProduct.name}</span>
                   <svg
-                    className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
+                    className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -370,7 +370,7 @@ function SpecRow({
       <span className="text-white/50 shrink-0 font-mono text-xs uppercase tracking-wide">
         {label}
       </span>
-      <span className="text-white text-right">
+      <span className="min-w-0 break-words text-white text-right">
         {value ?? (
           <span className="text-white/40 italic text-xs">
             {pendingLabel ?? '—'}
